@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MPC Web</title>
+
+<style>
+  body {
+    background: black;
+    color: white;
+    font-family: sans-serif;
+    text-align: center;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 150px);
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  .pad {
+    width: 150px;
+    height: 150px;
+    background: #222;
+    border-radius: 10px;
+    font-size: 18px;
+    border: 2px solid white;
+  }
+
+  .pad:active {
+    background: white;
+    color: black;
+  }
+
+  #lienzo img {
+    position: absolute;
+    width: 100px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>MPC EXPERIMENTAL</h1>
+
+<div class="grid">
+  <button class="pad" onclick="activar('kick')">KICK</button>
+  <button class="pad" onclick="activar('snare')">SNARE</button>
+  <button class="pad" onclick="activar('hihat')">HIHAT</button>
+  <button class="pad" onclick="activar('voz')">VOZ</button>
+</div>
+
+<audio id="kick" src="sounds/kick.mp3"></audio>
+<audio id="snare" src="sounds/snare.mp3"></audio>
+<audio id="hihat" src="sounds/hihat.mp3"></audio>
+<audio id="voz" src="sounds/voz.mp3"></audio>
+
+<div id="lienzo"></div>
+
+<script>
+function activar(id) {
+  let sound = document.getElementById(id);
+  sound.currentTime = 0;
+  sound.play();
+
+  let img = document.createElement("img");
+  img.src = "images/img1.png";
+
+  img.style.left = Math.random() * window.innerWidth + "px";
+  img.style.top = Math.random() * window.innerHeight + "px";
+
+  document.getElementById("lienzo").appendChild(img);
+}
+</script>
+
+</body>
+</html>
